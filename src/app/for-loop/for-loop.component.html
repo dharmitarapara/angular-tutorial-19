@@ -1,0 +1,70 @@
+<h1>For Loop</h1>
+
+@for(user of users; track user){
+    {{user}}
+}
+<br>
+
+@for(student of students; track student.id){
+    <p>
+        Name: {{ student.name }} |
+        Age: {{ student.age }} |
+        Email: {{ student.email }}
+  </p>
+}
+
+<br>
+
+<!-- Using Directives-->
+<div *ngFor="let student of students">
+  <p>
+    Name: {{ student.name }} |
+    Age: {{ student.age }} |
+    Email: {{ student.email }}
+  </p>
+</div>
+
+<br>
+
+<!-- Nested Looping -->
+ <div *ngFor="let student of students">
+  <p>
+    Name: {{ student.name }} |
+    Age: {{ student.age }} |
+    Email: {{ student.email }}
+  </p>
+  
+  <ul>
+    <li *ngFor="let subject of student.subjects">
+      {{ subject }}
+    </li>
+  </ul>
+</div>
+
+<br>
+
+<h2>For Loop Empty</h2>
+@for(userEmpty of usersEmpty; track userEmpty; let i=$index){
+   <h5>this is out {{i}} user name is {{userEmpty}}</h5>
+}
+@empty(){
+  <h5>No Records Available.</h5>
+}
+
+<br>
+
+<!-- For Loop contextual variable   -->
+<h2>For Loop contextual variable </h2>
+@for(user of users; track user; let i=$index){
+    <h5>this is out {{$index}} user name is {{user}}</h5> 
+    <h5>this is out {{i}} user name is {{user}}</h5>
+    <h5>is this first? {{$first}}</h5>
+    <h5>is this last? {{$last}}</h5>
+    <h5>is this even? {{$even}}</h5>
+    <h5>is this odd? {{$odd}}</h5>
+    <h5>Total Count: {{$count}}</h5>
+    <h5>==============================</h5>
+     
+}
+
+<h2>==========================================================================================</h2>

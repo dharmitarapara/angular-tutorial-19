@@ -1,0 +1,32 @@
+<p>if-else works!</p>
+
+@if(x>10)
+{
+    <p>X is greater than 10</p>
+}
+@else if(x < 10){
+  <p>X is less then 10</p>
+}
+@else
+{
+ <p>X is 10</p>
+}
+
+<!-- Using Directives-->
+ 
+<div *ngIf="x > 10; else lessThanOrEqual">
+  <p>X is greater than 10</p>
+</div>
+
+<ng-template #lessThanOrEqual>
+  <div *ngIf="x < 10; else equalToTen">
+    <p>X is less than 10</p>
+  </div>
+</ng-template>
+
+<ng-template #equalToTen>
+  <p>X is 10</p>
+</ng-template>
+
+<h2>For If</h2>
+<h3 *ngIf="ngIfshow">ngIf show is true</h3>

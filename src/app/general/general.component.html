@@ -1,0 +1,62 @@
+<h1 class="align-center">{{title}}</h1>
+
+<h3>{{name}}</h3>
+<button (click)="updateName('Dharmi!!!')">Update Name</button>
+<button (click)="handleclickEvent()">Click Me</button>
+<br><br><hr>
+
+<h1>Get and Set Input field Value</h1>
+<h3>User Name is : {{displayUserName}}</h3>
+<input type="text" value="{{userName}}" (input)="getName($event)" placeholder="Enter name">
+<button style="margin: 5px;" (click)="showName()">Get Value </button>
+<button style="margin: 5px;" (click)="setName()">Set Value </button>
+
+<h3>Email is : {{displayEmail}}</h3>
+<input type="text" value="{{email}}" placeholder="Enter email" #emailField>
+<button style="margin: 5px;" (click)="getEmail(emailField.value)">Get Email </button>
+<button style="margin: 5px;" (click)="setEmail()">Set Email </button>
+<br><br><hr>
+
+<h1>Two Way  Binding</h1>
+<input [(ngModel)]="nameTwo" type="text" placeholder="enter name">
+
+<h3>{{nameTwo}}</h3>
+
+<hr>
+
+<!-- ================================================================================= -->
+
+<h1>Dynamic Style</h1>
+<h1 [style.backgroundColor]="backgroundColor" [style.fontSize]="fontSize">Dynamic Style</h1>
+<h1 [style.fontSize]="zoom ? headingSizeBig : headingSizeSmall">Heading</h1>
+<h1 [style.fontSize]="zoom ? '60px' : '20px'">Heading</h1>
+<hr>
+
+<!-- ================================================================================= -->
+
+<h1>Directives in Angular</h1>
+
+<h2>For Switch</h2>
+
+<button (click)="changeColor('red')">Red</button>
+<button (click)="changeColor('yellow')">Yellow</button>
+<button (click)="changeColor('green')">green</button>
+<button (click)="changeColor('pink')">Pink</button>
+<button (click)="changeColor('blue')">Blue</button>
+<button (click)="changeColor('Black')">Black</button>
+
+<div [ngSwitch]="color">
+ <h3 *ngSwitchCase="'red'" style="background-color: red;">Red Color</h3>
+ <h3 *ngSwitchCase="'yellow'" style="background-color: yellow;">Yellow Color</h3>
+ <h3 *ngSwitchCase="'green'" style="background-color: green; color: white;">Green Color</h3>
+ <h3 *ngSwitchCase="'pink'" style="background-color: pink;">Pink Color</h3>
+ <h3 *ngSwitchCase="'blue'" style="background-color: blue; color: white;">Blue Color</h3>
+ <h3 *ngSwitchDefault>This {{ color }} does not exist!</h3>
+</div>
+<hr>
+
+<!-- ================================================================================= -->
+
+
+
+

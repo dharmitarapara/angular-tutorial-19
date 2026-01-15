@@ -1,0 +1,17 @@
+<div class="align-center" style="background: lightgray;">
+    <h1 style="margin: 10px;">Events in Angular</h1>
+    
+    <input type="text" (input)="handleEvent($event)" (focus)="handleEvent($event)" (blur)="handleEvent($event)" style="margin: 10px;" name="user">
+    
+    <br>
+
+    <button class="btn" name="btn-event" (click)="handleEvent($event)" style="margin: 10px;">Click Event</button>
+
+    <div>
+        <button (mouseenter)="handleEvent($event)" style="margin: 10px; background-color: green; width: 100px; height: 100px;"> </button>
+        <button (mouseleave)="handleEvent($event)" style="margin: 10px; background-color: blue; width: 100px; height: 100px;"> </button>
+    </div>
+
+    
+</div>
+

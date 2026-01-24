@@ -15,17 +15,38 @@
     </ul>
 </div>
 
-<h4>=================================</h4>
+<h4>=================================================================</h4>
 
 <h2>API call With JSON Server</h2>
+
+<form #userForm="ngForm" (ngSubmit)="addUpdateUser(selectedUser?.id, userForm.value, userForm)">
+    <input type="text" placeholder="enter name" name="name" [ngModel]="selectedUser?.name">
+    <br><br>
+    <input type="text" placeholder="enter email" name="email" [ngModel]="selectedUser?.email">
+    <br><br>
+    <input type="text" placeholder="enter age" name="age" [ngModel]="selectedUser?.age">
+    <br><br>
+    @if(!selectedUser) {
+         <button>Add User</button>
+    }
+    @else {
+        <button>Update User</button>
+    }
+</form>
+
+
+
+<h2>List of User</h2>
 
 <button (click)="getDynamicUsersList()" style="margin-right:10px">Load Dynamic Users Data</button>
 <button (click)="hideDynamicUsersList()">Hide Dynamic Users Data</button>
 
 <div *ngFor="let dynamicUser of dynamicUsers">
     <ul>
-        <li><b>Name: </b>{{ dynamicUser.Name }}</li>
+        <li><b>Name: </b>{{ dynamicUser.name }}</li>
         <li><b>Age: </b>{{ dynamicUser.age }}</li>
         <li><b>Email: </b>{{ dynamicUser.email }}</li>
+        <li><button (click)="deleteUser(dynamicUser.id)">Delete</button></li>
+        <li><button (click)="getDynamicUser(dynamicUser.id)">Update</button></li>
     </ul>
 </div>

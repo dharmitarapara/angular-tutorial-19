@@ -34,7 +34,10 @@ export const routes: Routes = [
     {path:'child-to-parent', component:Parent2Component},
     {path:'pipes-demo', component:PipesDemoComponent},
     {path:'services-demo', component:ServicesDemoComponent},
-     {path:'apis-demo', component:ApisDemoComponent},
+    {path:'apis-demo', component:ApisDemoComponent},
+    // Route Lazy Loading
+    {path:'admin', loadComponent:()=> import('./admin/admin.component').then((c) => c.AdminComponent)},
+    
     {path:'', component:HomeComponent},
     {path:'**', component:PageNotFoundComponent}
 ];

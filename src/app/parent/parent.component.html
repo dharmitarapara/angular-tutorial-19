@@ -1,0 +1,27 @@
+<h1>Pass Data to child component</h1>
+
+<app-child 
+    user="Dharmi Tarapara"
+    [userName]="userName"
+    [selectedUser]="selectedUserValue">
+</app-child>
+
+<select #selectedUser (change)="onUserChange(selectedUser.value)">
+    <option value="Dharmi">Dharmi</option>
+    <option value="Meet">Meet</option>
+    <option value="Janvi">Janvi</option>
+    <option value="Nisha">Nisha</option>
+</select>
+
+<h4>===================================================</h4>
+
+<h1>How to reuse component in Angular</h1>
+
+@for(user of users; track user){
+    <div>
+        <app-user [user]="user"></app-user>
+    </div>
+}
+<br>
+
+<h4>===================================================</h4>

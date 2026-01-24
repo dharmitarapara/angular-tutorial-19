@@ -1,0 +1,11 @@
+<h2>Services</h2>
+
+<button (click)="getProductData()">Load Product Data</button>
+
+<div *ngFor="let product of products">
+  <p>
+    Name: {{ product.name }} |
+    Brand: {{ product.brand }} |
+    Price: {{ product.price }}
+  </p>
+</div>

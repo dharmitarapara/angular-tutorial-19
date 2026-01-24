@@ -1,0 +1,30 @@
+<h1>Pipes</h1>
+
+<h3>{{title}}</h3>
+<h3>{{title | uppercase}}</h3>
+<h3>{{title | titlecase}}</h3>
+<br>
+
+<h3>{{name}}</h3>
+<h3>{{name | lowercase}}</h3>
+<br>
+
+<h3>{{today}}</h3>
+<h3>{{today | date}}</h3>
+<h3>{{today | date:'fullDate'}}</h3>
+<h3>{{today | date:'fullDate' | uppercase}}</h3>
+<h3>{{today | date:'hh:mm:ss'}}</h3>
+<br>
+
+<h3>{{amount}}</h3>
+<h3>{{amount | currency}}</h3>
+<h3>{{amount | currency:'EUR'}}</h3>
+<h3>{{amount | currency:'INR'}}</h3>
+
+<h4>========================================</h4>
+
+<h1>Custom Pipes</h1>
+
+<h3>{{amountc | currencyConvertor}}</h3>
+<h3>USA: {{amountc | currencyConvertor:91}}</h3>
+<h3>China: {{amountc | currencyConvertor:13}}</h3>

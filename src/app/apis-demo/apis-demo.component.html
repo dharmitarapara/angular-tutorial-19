@@ -1,0 +1,31 @@
+<h2>API call Service</h2>
+
+<div>
+    <button (click)="getDynamicProductList()" style="margin-right:10px">Load Dynamic Product Data</button>
+    <button (click)="hideDynamicProductList()">Hide Dynamic Product Data</button>
+</div>
+
+<div *ngFor="let dynamicProduct of dynamicProducts">
+    <ul>
+        <li><b>Title: </b>{{ dynamicProduct.title }}</li>
+        <li><b>Category: </b>{{ dynamicProduct.category }}</li>
+        <li><b>Price: </b>{{ dynamicProduct.price }}</li>
+        <li><b>Rating: </b>{{ dynamicProduct.rating }}</li>
+        <img src="{{dynamicProduct.thumbnail}}" height="200px">
+    </ul>
+</div>
+
+<h4>=================================</h4>
+
+<h2>API call With JSON Server</h2>
+
+<button (click)="getDynamicUsersList()" style="margin-right:10px">Load Dynamic Users Data</button>
+<button (click)="hideDynamicUsersList()">Hide Dynamic Users Data</button>
+
+<div *ngFor="let dynamicUser of dynamicUsers">
+    <ul>
+        <li><b>Name: </b>{{ dynamicUser.Name }}</li>
+        <li><b>Age: </b>{{ dynamicUser.age }}</li>
+        <li><b>Email: </b>{{ dynamicUser.email }}</li>
+    </ul>
+</div>

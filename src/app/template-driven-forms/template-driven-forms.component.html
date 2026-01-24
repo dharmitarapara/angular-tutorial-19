@@ -1,0 +1,44 @@
+<h1>Template Driven Forms</h1>
+
+<form #userForm="ngForm" (ngSubmit)="addDetails(userForm.value)">
+    <label>Name: </label>
+    <input #name="ngModel" type="text" required name="name" placeholder="Enter Name" ngModel>
+    <span class="error" *ngIf="name.invalid && name.touched"> Name is Required.</span>
+    <br><br>
+
+    <label>Password: </label>
+    <input #password="ngModel" type="password" required minlength="5" maxlength="10" name="password" placeholder="Enter password" ngModel>
+    <span class="error" *ngIf="password.invalid && password.touched"> Password is Required.</span>
+    <br><br>
+
+    <label>Email: </label>
+    <input #email="ngModel" type="email" required email name="email" placeholder="Enter email" ngModel>
+    <span class="error" *ngIf="email.invalid && email.touched"> Please enter valid email.</span>
+    <br><br>
+
+    <label>Address: </label>
+    <input #address="ngModel" pattern="[a-zA-Z0-9\s]+" type="text" required name="address" placeholder="Enter address" ngModel>
+    <span class="error" *ngIf="address.invalid && address.touched"> Please enter valid address.</span>
+    <br><br>
+
+    <label>Gender: </label>
+    <select #gender="ngModel" required name="gender" ngModel>
+        <option value="">Select Gender</option>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+    </select>
+    <span class="error" *ngIf="gender.invalid && gender.touched"> Gender is Required.</span>
+    <br><br>
+
+    <input type="range" min="0" max="20" name="range" ngModel>
+    <br><br>
+
+    <button [disabled]="userForm.invalid">Add User</button>
+</form>
+
+<h3>Name: {{userDetails?.name}}</h3>
+<h3>Password: {{userDetails?.password}}</h3>
+<h3>Email: {{userDetails?.email}}</h3>
+<h3>Address: {{userDetails?.address}}</h3>
+<h3>Gender: {{userDetails?.gender}}</h3>
+<h3>Range: {{userDetails?.range}}</h3>

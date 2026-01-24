@@ -1,0 +1,51 @@
+<h1>Basic of Reactive Forms</h1>
+
+<form action="" method="post">
+    <label>Name: </label>
+    <input type="text" [formControl]="name1" placeholder="Enter Name">
+    <br>
+    <br>
+    <label>Password: </label>
+    <input type="text"  [formControl]="password1" placeholder="Enter password">
+    <br>
+    <br>
+    <button>Login</button>
+    <button type="button" (click)="setValue()">Set Value</button>
+</form>
+
+<h4>===================================================</h4>
+
+<h1>Form Grouping Reactive Forms and Validations</h1>
+
+<form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+    <label>Name: </label>
+    <input type="text" formControlName="name" placeholder="Enter Name">
+    <br>
+    <span class="error" *ngIf="name?.hasError('required') && name?.touched">Name is Required.</span>
+    <span class="error" *ngIf="!name?.hasError('required') && name?.invalid && (name?.dirty || name?.touched)">Please enter valid Name.</span>
+    <br>
+    <br>
+
+    <label>Password: </label>
+    <input type="text"  formControlName="password" placeholder="Enter password">
+    <br>
+    <span class="error" *ngIf="password?.hasError('required') && password?.touched">Password is Required.</span>
+    <span class="error" *ngIf="!password?.hasError('required') && password?.invalid && (password?.dirty || password?.touched)">Please enter valid Password.</span>
+    <br>
+    <br>
+
+    <label>Email: </label>
+    <input type="text"  formControlName="email" placeholder="Enter Email">
+    <br>
+    <span class="error" *ngIf="email?.hasError('required') && email?.touched">Email is Required.</span>
+    <span class="error" *ngIf="!email?.hasError('required') && email?.invalid && (email?.dirty || email?.touched)">Please enter valid Email.</span>
+    <br>
+    <br>
+    
+    <button>Submit</button>
+    <button style="margin-left: 20px;" type="button" (click)="setProfileValue()">Set Value</button>
+</form>
+
+<h1>{{displayProfileData}}</h1>
+
+<h4>===================================================</h4>

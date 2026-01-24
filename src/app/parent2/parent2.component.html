@@ -1,0 +1,12 @@
+<h1>Pass data in parent component from child</h1>
+
+<app-child2
+    (getEmployees)="handleEmployees($event)"
+></app-child2>
+
+<br><br>
+
+@for(emp of employees; track emp)
+{
+    <h3>{{emp}}</h3>
+}
